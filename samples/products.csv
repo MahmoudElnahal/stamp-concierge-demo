@@ -1,0 +1,4 @@
+id,name,brand,category,model,size,leather,hardware,price_aed,was_price_aed,status,listed_on,details,image,link,read_on
+P001,Sample Bag 25 Noir Togo Gold Hardware,Sample Brand,Bags,birkin,25,togo,gold,52000,,Available,2026-01-10,Sample row,,,2026-01-15
+P002,Sample Bag 20 Rose Epsom Palladium Hardware,Sample Brand,Bags,kelly,20,epsom,palladium,61000,,Sold,2026-01-08,Sample row,,,2026-01-15
+P003,Sample Watch 36 Silver,Sample Brand,Watches & jewelry,,36,,,38000,41000,Available,2026-01-05,Sample row,,,2026-01-15

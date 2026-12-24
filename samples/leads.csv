@@ -1,0 +1,2 @@
+reference,timestamp,source,status,request,name,whatsapp,email,piece,price_on_site,preferred_time,place,notes,chat_id,last_change,test
+ST-0000,2026-01-15 10:00,Web Chat,New,Reserve a piece,Sample Client,+971500000000,client@example.com,Sample Bag 25 Noir Togo Gold Hardware,"AED 52,000",,,,sample000001,,TEST

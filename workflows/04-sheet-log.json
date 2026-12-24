@@ -1,0 +1,187 @@
+{
+  "name": "STAMP Demo - Sheet Log",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "demo-activity",
+      "name": "Demo Activity",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $('Demo Activity').first().json.lead;\nif (!d || !d.ref) return [];\nconst kinds = { buy: 'Reserve a piece', visit: 'Appointment', source: 'Find a piece', sell: 'Sell a bag', callback: 'Call back' };\nconst now = $now.setZone('Asia/Dubai').toFormat('yyyy-MM-dd HH:mm');\nconst test = /(^|[^a-z])test([^a-z]|$)/i.test(String(d.name || ''));\nconst row = { reference: d.ref };\nif (d.event === 'new') { row.timestamp = now; row.source = d.channel === 'Request form' ? 'Form' : 'Web Chat'; row.chat_id = d.sid || ''; row.test = test ? 'TEST' : ''; }\nelse row.last_change = now;\nrow.status = d.event === 'cancelled' ? 'Cancelled' : d.event === 'updated' ? 'Updated' : 'New';\nconst p = d.product || null;\nconst all = { request: kinds[d.kind] || d.kind, name: d.name, whatsapp: d.phone, email: d.email, piece: p ? p.name : d.item, price_on_site: p ? p.price : '', preferred_time: d.when, place: d.place, notes: d.notes };\nfor (const k in all) if (all[k]) row[k] = String(all[k]).slice(0, 1000);\nreturn [{ json: row }];\n"
+      },
+      "id": "lead-row",
+      "name": "Lead Row",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "sheet",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "reference"
+          ],
+          "schema": [
+            {
+              "id": "reference",
+              "displayName": "reference",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "RAW",
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "id": "save-lead",
+      "name": "Save Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        0
+      ],
+      "retryOnFail": true,
+      "waitBetweenTries": 3000,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $('Demo Activity').first().json.log;\nif (!d || !d.said) return [];\nconst langs = { en: 'English', fr: 'French', ar: 'Arabic' };\nconst test = /(^|[^a-z])test([^a-z]|$)/i.test(String(d.name || '')) || String(d.visitor || '').startsWith('testvisitor');\nreturn [{ json: { timestamp: $now.setZone('Asia/Dubai').toFormat('yyyy-MM-dd HH:mm'), chat_id: d.sid || '', name: d.name || '', language: langs[d.lang] || d.lang || '', customer_message: String(d.said).slice(0, 2000), assistant_reply: String(d.reply || '').slice(0, 4000), pieces_shown: d.pieces || '', reference: d.ref || '', test: test ? 'TEST' : '' } }];\n"
+      },
+      "id": "log-row",
+      "name": "Log Row",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "sheet",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Logs"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW",
+          "handlingExtraData": "ignoreIt",
+          "useAppend": true
+        }
+      },
+      "id": "save-log",
+      "name": "Save Log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        192
+      ],
+      "retryOnFail": true,
+      "waitBetweenTries": 3000,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Demo Activity": {
+      "main": [
+        [
+          {
+            "node": "Lead Row",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Row": {
+      "main": [
+        [
+          {
+            "node": "Save Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Row": {
+      "main": [
+        [
+          {
+            "node": "Save Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

@@ -1,0 +1,647 @@
+{
+  "name": "STAMP Demo - Request Form",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "stamp-request",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "form-page",
+      "name": "Form Page",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "page-style",
+              "name": "v",
+              "value": "*{box-sizing:border-box;margin:0;padding:0}\n:root{--ink:#1c1c1c;--paper:#faf7f2;--cream:#f5ead6;--line:#e5dccd;--mute:#6f675c;--wine:#6b1f2a}\nbody{font-family:Jost,Tajawal,'Century Gothic',sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.5}\nbutton,input,textarea,select{font:inherit;color:inherit}\nbutton{cursor:pointer}\n:focus-visible{outline:2px solid var(--wine);outline-offset:2px}\n.demo{background:var(--ink);color:var(--cream);font-size:13px;line-height:1.4;text-align:center;padding:7px 14px}\n.w{max-width:920px;margin:auto;display:grid;grid-template-columns:1fr 1.15fr;min-height:calc(100vh - 34px)}\n.pic{background:var(--cream);position:relative;min-height:220px;overflow:hidden}\n.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;padding:8%}\nmain{background:#fff;padding:34px 30px 40px;border-inline-start:1px solid var(--line);min-width:0}\nh1{font-size:30px;font-weight:500;line-height:1.2;text-wrap:balance}\n.sub{color:var(--mute);margin:8px 0 22px;max-width:44ch}\nfieldset{border:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}\n.k input{position:absolute;opacity:0}\n.k span{display:block;border:1px solid #cdbfa8;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.3;height:100%}\n.k input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}\n.k input:focus-visible+span{outline:2px solid var(--wine);outline-offset:2px}\n.f{display:block;margin-bottom:16px}\n.f b{display:block;font-weight:500;margin-bottom:5px}\n.f b i{font-style:normal;font-weight:400;color:var(--mute)}\ninput[type=text],input[type=search],input[type=tel],input[type=email],textarea,select{width:100%;border:1px solid #cdbfa8;border-radius:12px;padding:12px 14px;font-size:16px;background:var(--paper)}\ninput[type=search]{-webkit-appearance:none;appearance:none}\n.ph{display:flex;gap:8px}.ph select{width:112px;flex:none}\n.go{background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:26px;padding:14px 26px;font-weight:500}\n.go:disabled{opacity:.5}\n.alt{background:none;border:1px solid var(--ink);border-radius:26px;padding:14px 22px}\n.err{color:var(--wine);min-height:24px;margin-bottom:6px}\n.fine{font-size:14px;color:var(--mute);margin-top:16px;max-width:52ch}\n.sum{background:var(--cream);border-radius:16px;padding:18px;margin:18px 0}\n.sum dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px}\n.sum dt{color:var(--mute)}.sum dd{overflow-wrap:anywhere}\n.r{display:flex;gap:10px;flex-wrap:wrap}\na.go{display:inline-block;text-decoration:none}\n.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}\n.two button{background:var(--cream);border:1px solid #cdbfa8;border-radius:12px;padding:13px 10px;font-weight:500;min-height:50px}\n.sel{display:flex;gap:12px;align-items:center;border:1px solid var(--ink);border-radius:14px;padding:10px}\n.sel img{width:74px;height:74px;object-fit:contain;background:#fff;flex:none}\n.sel div{flex:1;min-width:0;line-height:1.35;overflow-wrap:anywhere}\n.sel small{display:block;color:var(--mute);font-size:14px;margin-top:3px}\n.sel button{background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:12px 6px;flex:none}\n.note{background:var(--cream);border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15px}\ndialog{border:0;margin:auto;width:min(780px,100%);max-width:100%;height:min(86vh,820px);max-height:100%;border-radius:20px;background:#fff;color:var(--ink);overflow:hidden}\ndialog[open]{display:flex;flex-direction:column}\ndialog::backdrop{background:rgba(28,28,28,.55)}\n.top{padding:16px 16px 10px;border-bottom:1px solid var(--line)}\n.bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}\n.bar h2{font-size:21px;font-weight:500;outline:0}\n.bar button{background:none;border:0;padding:8px 4px;text-decoration:underline;text-underline-offset:4px}\n.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}\n.chips::-webkit-scrollbar{display:none}\n.chips button{flex:none;background:#fff;border:1px solid #cdbfa8;border-radius:22px;padding:9px 15px;font-size:15px}\n.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}\n.list{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px 20px;background:var(--paper)}\n.cnt{color:var(--mute);font-size:14px;margin-bottom:10px}\n.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}\n.c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 0 12px;text-align:start;overflow:hidden;display:flex;flex-direction:column;position:relative}\n.c img{width:100%;aspect-ratio:1;object-fit:contain;padding:8px;background:#fff}\n.c span{padding:0 12px;font-size:15px;line-height:1.3;overflow-wrap:anywhere;flex:1}\n.c strong{padding:6px 12px 0;font-weight:600}\n.c em{position:absolute;top:8px;inset-inline-start:8px;font-style:normal;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:1px 9px}\n.c.sold em{background:var(--wine);border-color:var(--wine);color:#fff}\n.c.sold img{opacity:.55}\n.more{display:block;margin:16px auto 0}\n.foot{border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));font-size:15px;color:var(--mute)}\n.foot button{width:100%;color:var(--ink);background:var(--cream);border:1px solid #cdbfa8;border-radius:12px;padding:12px 14px;text-align:start;overflow-wrap:anywhere}\n[hidden]{display:none!important}\n@media(max-width:760px){.w{grid-template-columns:1fr;min-height:0}.pic{min-height:0;height:170px}main{padding:26px 18px 36px;border:0}h1{font-size:27px}dialog{width:100%;height:100vh;height:100dvh;border-radius:0}}\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "page-style",
+      "name": "Page Style",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "page-body",
+              "name": "v",
+              "value": "<div class=\"demo\">Concept demo for STAMP, built by Mahmoud Elnahhal. This is not STAMP's official service.</div>\n<div class=\"w\"><div class=\"pic\"></div>\n<main>\n<section id=\"s1\"><h1>Tell us what you are looking for</h1><p class=\"sub\">A minute is enough. You review everything before it is sent.</p>\n<form id=\"f\" novalidate>\n<fieldset aria-label=\"What would you like to do\">\n<label class=\"k\"><input type=\"radio\" name=\"kind\" value=\"buy\" checked><span>Reserve a piece</span></label>\n<label class=\"k\"><input type=\"radio\" name=\"kind\" value=\"source\"><span>Find a piece for me</span></label>\n<label class=\"k\"><input type=\"radio\" name=\"kind\" value=\"visit\"><span>Book an appointment</span></label>\n<label class=\"k\"><input type=\"radio\" name=\"kind\" value=\"sell\"><span>Sell my bag</span></label></fieldset>\n<div class=\"f\" id=\"pf\"><b>Which piece</b>\n<div class=\"two\" id=\"open\"><button type=\"button\" id=\"browse\">Choose from photos</button><button type=\"button\" id=\"find\">Search for a piece</button></div>\n<div class=\"sel\" id=\"chosen\" hidden><img id=\"ci\" alt=\"\"><div><span id=\"cn\"></span><small id=\"cp\"></small></div><button type=\"button\" id=\"change\">Change</button></div>\n<div class=\"note\" id=\"note\" role=\"status\" hidden></div></div>\n<label class=\"f\" id=\"bf\" hidden><b>Your bag: model, size, colour, condition</b><input type=\"text\" id=\"bag\" maxlength=\"160\" autocomplete=\"off\"></label>\n<label class=\"f\" id=\"wb\" hidden><b>Day and time you prefer</b><input type=\"text\" id=\"when\" maxlength=\"100\" placeholder=\"Saturday afternoon\"></label>\n<label class=\"f\"><b>Your name</b><input type=\"text\" id=\"name\" maxlength=\"80\" autocomplete=\"name\"></label>\n<div class=\"f\"><b>WhatsApp number</b><span class=\"ph\"><select id=\"cc\" aria-label=\"Country code\"><option value=\"971\">+971</option><option value=\"33\">+33</option><option value=\"966\">+966</option><option value=\"965\">+965</option><option value=\"974\">+974</option><option value=\"973\">+973</option><option value=\"968\">+968</option><option value=\"20\">+20</option><option value=\"44\">+44</option><option value=\"1\">+1</option></select><input type=\"tel\" id=\"phone\" aria-label=\"WhatsApp number\" inputmode=\"tel\" maxlength=\"20\" autocomplete=\"tel-national\" placeholder=\"50 123 4567\"></span></div>\n<label class=\"f\"><b>Email <i>(optional)</i></b><input type=\"email\" id=\"email\" maxlength=\"120\" autocomplete=\"email\"></label>\n<label class=\"f\"><b>Anything we should know <i>(optional)</i></b><textarea id=\"notes\" rows=\"2\" maxlength=\"400\"></textarea></label>\n<div class=\"err\" id=\"e1\" role=\"alert\"></div><button class=\"go\" type=\"submit\">Review my request</button></form>\n<p class=\"fine\">Demo: your details go to the demo owner by email and a private sheet, not to STAMP. No payment is taken here.</p></section>\n<section id=\"s2\" hidden><h1>Is everything right?</h1><div class=\"sum\"><dl id=\"d2\"></dl></div><div class=\"err\" id=\"e2\" role=\"alert\"></div><div class=\"r\"><button class=\"go\" id=\"ok\" type=\"button\">Confirm and send</button><button class=\"alt\" id=\"back\" type=\"button\">Go back</button></div></section>\n<section id=\"s3\" hidden><h1 id=\"t3\"></h1><p class=\"sub\">A person confirms availability, price and time with you before anything is paid.</p><div class=\"sum\"><dl id=\"d3\"></dl></div><div class=\"r\"><a class=\"go\" id=\"chat\" target=\"_top\">Ask Élise a question</a><button class=\"alt\" id=\"more\" type=\"button\">New request</button></div><p class=\"fine\">Demo: this request went to the demo owner, not to STAMP.</p></section>\n</main></div>\n<dialog id=\"dg\" aria-labelledby=\"dt\"><div class=\"top\"><div class=\"bar\"><h2 id=\"dt\" tabindex=\"-1\" autofocus>Choose a piece</h2><button type=\"button\" id=\"x\">Close</button></div>\n<input type=\"search\" id=\"q\" aria-label=\"Search the pieces\" placeholder=\"Birkin 25 black, mini Kelly, Rolex\" maxlength=\"120\" autocomplete=\"off\" autocorrect=\"off\" spellcheck=\"false\" enterkeyhint=\"search\">\n<div class=\"chips\" id=\"chips\"></div></div>\n<div class=\"list\" id=\"list\"><p class=\"cnt\" id=\"cnt\" role=\"status\"></p><div class=\"grid\" id=\"grid\"></div><button type=\"button\" class=\"alt more\" id=\"mr\" hidden>Show more</button></div>\n<div class=\"foot\"><span id=\"fh\">Not in the list? Type its name above and we will look for it.</span><button type=\"button\" id=\"free\" hidden></button></div></dialog>\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "page-body",
+      "name": "Page Body",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "page-script",
+              "name": "v",
+              "value": "var API=document.body.dataset.api,CHAT='https://YOUR-N8N-INSTANCE/webhook/stamp-concierge',CDN='';\nvar $=function(i){return document.getElementById(i)},H='',body=null,ITEMS=[],state='load',sel=null,chip='All',limit=12,asked='buy',vocab=[];\nfunction rid(){var a=new Uint8Array(16);crypto.getRandomValues(a);return Array.from(a,function(x){return (x+256).toString(16).slice(1)}).join('')}\nfunction el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}\nvar KN={buy:'Reserve a piece',source:'Find a piece',visit:'Appointment',sell:'Sell a bag'};\nvar CH={All:null,Birkin:['m','birkin'],Kelly:['m','kelly'],Constance:['m','constance'],Chanel:['b','chanel'],Watches:['c','watches'],Accessories:['c','accessories'],Shoes:['c','shoes'],Home:['c','home']};\nvar SY={black:'noir',white:'blanc',pink:'rose',red:'rouge',blue:'bleu',green:'vert',grey:'gris',gray:'gris',yellow:'jaune',purple:'violet',silver:'palladium',ghw:'gold',phw:'palladium',croc:'crocodile','بيركن':'birkin','بركن':'birkin','كيلي':'kelly','ميني':'mini','شانيل':'chanel','هيرميس':'hermes','هرمس':'hermes','كونستانس':'constance','ليندي':'lindy','رولكس':'rolex','اسود':'noir','ابيض':'blanc','وردي':'rose','احمر':'rouge','ازرق':'bleu','اخضر':'vert','ذهبي':'gold'};\nvar STOP=['with','in','and','a','the','of','for','size','cm'];\nfunction norm(s){return Array.from(String(s||'').normalize('NFD')).map(function(c){var n=c.charCodeAt(0);if((n>767&&n<880)||(n>1610&&n<1632))return '';return n>1631&&n<1642?String(n-1632):c}).join('').toLowerCase().replace(/[^a-z0-9ء-ي]+/g,' ').trim()}\nfunction near(a,b){if(Math.abs(a.length-b.length)>1)return false;var i=0;while(i<a.length&&a[i]===b[i])i++;var j=0;while(j<a.length-i&&j<b.length-i&&a[a.length-1-j]===b[b.length-1-j])j++;return Math.max(a.length,b.length)-i-j<=1||(a.length===b.length&&a.length-i-j===2&&a[i]===b[i+1]&&a[i+1]===b[i])}\nfunction hit(h,t){return h.indexOf(' '+t)>-1||(SY[t]&&h.indexOf(' '+SY[t])>-1)}\nfunction search(){var t=norm($('q').value).split(' ').filter(function(x){return x&&STOP.indexOf(x)<0}),c=CH[chip],pool=ITEMS.filter(function(p){return !c||p[c[0]].indexOf(c[1])===0});\nfunction run(ts){return pool.filter(function(p){return ts.every(function(x){return hit(p.h,x)})})}\nvar r=run(t);if(!r.length&&t.length){r=run(t.map(function(x){if(x.length<4||ITEMS.some(function(p){return hit(p.h,x)}))return x;return vocab.find(function(v){return near(x,v)})||x}))}\nreturn r.filter(function(p){return !p.sold}).concat(r.filter(function(p){return p.sold}))}\nfunction pic(i,src,w){if(!src){i.style.visibility='hidden';return}var u=src+(src.indexOf('?')>0?'&':'?')+'width='+w,n=0;i.style.visibility='';i.onerror=function(){n++;if(n>2){i.style.visibility='hidden';return}setTimeout(function(){i.src=u+'&r='+n},700*n)};i.src=u}\nfunction card(p,e){var b=el('button','c'+(p.sold?' sold':''));b.type='button';var i=el('img');i.alt='';if(!e)i.loading='lazy';pic(i,p.img,360);b.appendChild(i);b.appendChild(el('em','',p.sold?'Sold':'Available'));b.appendChild(el('span','',p.name));b.appendChild(el('strong','',p.price));b.onclick=function(){pick(p)};return b}\nfunction draw(){var q=$('q').value.trim(),g=$('grid');g.textContent='';if(state!=='ok'){$('cnt').textContent=state==='load'?'Loading the pieces':'The list did not load. Type the name of the piece above and we will still get it.'}else{var r=search(),a=r.filter(function(p){return !p.sold}).length;$('cnt').textContent=r.length?a+' available'+(r.length>a?', '+(r.length-a)+' sold':''):'No match in the current list.';r.slice(0,limit).forEach(function(p,n){g.appendChild(card(p,n<6))});$('mr').hidden=r.length<=limit}\n$('free').hidden=!q;$('fh').hidden=!!q;$('free').textContent='Not in the list? Ask for: '+q}\nfunction chips(){var C=$('chips');C.textContent='';Object.keys(CH).forEach(function(k){var b=el('button','',k);b.type='button';b.setAttribute('aria-pressed',k===chip);b.onclick=function(){chip=k;limit=12;var x=C.scrollLeft;chips();C.scrollLeft=x;draw();$('list').scrollTop=0};C.appendChild(b)})}\nfunction openPicker(s){limit=12;chip='All';$('q').value='';chips();draw();$('dg').showModal();$('list').scrollTop=0;if(s)$('q').focus()}\nfunction pick(p){sel=p;$('dg').close();if(kind()==='source'&&asked!=='source')set(asked);sync();$('e1').textContent='';$('pf').scrollIntoView({block:'center'})}\nfunction kind(){return document.querySelector('input[name=kind]:checked').value}\nfunction set(k){document.querySelector('input[name=kind][value='+k+']').checked=true}\nfunction sync(){var k=kind(),n='';if(sel&&(k==='buy'||k==='visit')){if(sel.sold){set('source');n='This piece is sold, so we will look for one like it for you.'}else if(sel.free&&k==='buy'){set('source');n='This piece is not in the current list, so we will look for it for you.'}k=kind()}\n$('wb').hidden=k!=='visit';$('bf').hidden=k!=='sell';$('pf').hidden=k==='sell';$('open').hidden=!!sel;$('chosen').hidden=!sel;$('note').hidden=!n;$('note').textContent=n;\nif(sel){$('cn').textContent=sel.name;$('cp').textContent=sel.free?'Your own words':sel.price+(sel.sold?', sold':', available');$('ci').hidden=!sel.img;if(sel.img)pic($('ci'),sel.img,200)}}\n[].forEach.call(document.querySelectorAll('input[name=kind]'),function(x){x.onchange=function(){asked=x.value;sync()}});\n$('browse').onclick=function(){openPicker(false)};$('find').onclick=function(){openPicker(true)};$('change').onclick=function(){openPicker(false)};$('x').onclick=function(){$('dg').close()};\n$('q').oninput=function(){limit=12;draw();$('list').scrollTop=0};$('q').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();$('q').blur()}};\n$('mr').onclick=function(){limit+=24;draw()};\n$('free').onclick=function(){var q=$('q').value.trim();if(q)pick({id:'',name:q,free:true,sold:false,img:'',price:''})};\nfunction show(n){['s1','s2','s3'].forEach(function(s){$(s).hidden=s!==n});scrollTo(0,0)}\nfunction fill(id,rows){var d=$(id);d.textContent='';rows.forEach(function(x){if(!x[1])return;var a=el('dt','',x[0]),b=el('dd','',x[1]);b.dir='auto';d.appendChild(a);d.appendChild(b)})}\nfunction rows(b){return [['Request',KN[b.kind]],['Piece',b.piece],['Price on site',b.price],['When',b.when],['Name',b.name],['WhatsApp',b.phone],['Email',b.email],['Notes',b.notes]]}\n$('f').onsubmit=function(e){e.preventDefault();var k=kind(),raw=$('phone').value.trim(),n=raw.replace(/[^0-9]/g,''),full=raw.charAt(0)==='+'||raw.slice(0,2)==='00'?'+'+n.replace(/^00/,''):'+'+$('cc').value+n.replace(/^0+/,'');var m=$('email').value.trim(),bag=$('bag').value.trim();\nif(k==='sell'?!bag:!sel)return $('e1').textContent=k==='sell'?'Please describe your bag.':'Please choose or search for a piece.';\nif(k==='visit'&&!$('when').value.trim())return $('e1').textContent='Please add the day and time you prefer.';\nif(!$('name').value.trim())return $('e1').textContent='Please add your name.';\nif(n.length<7||full.length>16)return $('e1').textContent='Please check your WhatsApp number.';\nif(m&&!/^[^@ ]+@[^@ ]+[.][a-z]{2,}$/i.test(m))return $('e1').textContent='Please check your email address.';\n$('e1').textContent='';H=rid();body={h:H,kind:k,piece:k==='sell'?bag:sel.name,item:k==='sell'?'':sel.id,when:k==='visit'?$('when').value.trim():'',name:$('name').value.trim(),phone:full,email:m,notes:$('notes').value.trim()};fill('d2',rows(Object.assign({price:k==='sell'||sel.free?'':sel.price+(sel.sold?' (sold)':'')},body)));show('s2')};\n$('back').onclick=function(){show('s1')};\n$('ok').onclick=function(){if($('ok').disabled)return;$('ok').disabled=true;$('e2').textContent='';fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!d.ref)throw 0;$('t3').textContent='Request '+d.ref+' is registered';fill('d3',rows(Object.assign({},body,{piece:d.piece||body.piece,price:d.price,kind:d.kind||body.kind})));$('chat').href=CHAT+'#v='+H+'&l=en';show('s3')}).catch(function(){$('e2').textContent='It did not go through. Please try again.'}).then(function(){$('ok').disabled=false})};\n$('more').onclick=function(){$('f').reset();sel=null;asked='buy';sync();show('s1')};\nsync();\nfunction load(t){fetch(API+'?list=1').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!d.items||!d.items.length)throw 0;var W={};ITEMS=d.items.map(function(a){var p={id:a[0],name:a[1],b:norm(a[2]),c:norm(a[3]),m:norm(a[4]),price:a[8],sold:!!a[9],img:a[10]?(a[10].indexOf('http')===0?a[10]:CDN+a[10]):''};p.h=' '+norm(a.slice(1,8).join(' '))+' ';p.h.split(' ').forEach(function(w){if(w.length>3)W[w]=(W[w]||0)+1});return p});vocab=Object.keys(W).sort(function(a,b){return W[b]-W[a]});state='ok';if($('dg').open)draw()}).catch(function(){if(t)return setTimeout(function(){load(t-1)},1500);state='err';if($('dg').open)draw()})}\nload(2);\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "page-script",
+      "name": "Page Script",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        672,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "country-codes",
+              "name": "v",
+              "value": "(function(){try{\nvar G=function(i){return document.getElementById(i)},f=G('f'),ph=G('phone'),sel=G('cc'),L={},AR=null,last=[];\nvar R={'4-5':'290','4-7':'683 690','5-5':'247 500 682','5-7':'677','5-9':'27','6-6':'298 299 672 681 687','6-7':'688','6-9':'376 508','6-10':'358','7-7':'238 239 246 248 269 291 297 501 592 597 673 674 676 678 679 680 691 692 960','7-8':'241 372 507 599 961','7-9':'220 231 243 252 354 423','7-10':'95 685','7-13':'43','8-8':'45 47 53 65 216 222 223 226 227 228 230 232 235 236 253 257 266 267 268 350 356 357 370 371 373 374 378 382 383 386 389 502 503 504 505 506 509 591 598 670 675 686 689 852 853 965 968 973 974 975 976 993','8-9':'359 377 385 387 855','8-10':'64 381','9-9':'32 33 34 36 40 41 46 48 51 56 61 66 84 93 94 211 212 213 218 221 224 233 237 240 242 244 245 249 250 251 254 255 256 258 260 261 262 263 264 265 351 352 353 355 375 380 420 421 590 593 594 595 596 886 962 963 966 967 970 971 972 992 994 995 996 998','9-10':'39 60 82 856','9-11':'31','9-12':'62','10-10':'1 7 20 30 44 52 57 58 63 81 90 91 92 98 225 229 234 850 880 964 977','10-11':'49 54 55','11-11':'86'};\nObject.keys(R).forEach(function(k){R[k].split(' ').forEach(function(c){L[c]=k.split('-').map(Number)})});\ntry{AR=new Intl.DisplayNames(['ar'],{type:'region'})}catch(e){}\nvar AL={AE:'uae',SA:'ksa saudia',GB:'uk britain england بريطانيا انجلترا',US:'usa america امريكا',NL:'holland',TR:'turkey',CZ:'czech republic',CI:'ivory coast',PS:'palestine فلسطين',KR:'korea',RU:'russian',CH:'suisse',CD:'drc',MM:'burma'};\nfunction nm(s){return Array.from(String(s||'').normalize('NFD')).map(function(c){var n=c.charCodeAt(0);if((n>767&&n<880)||(n>1610&&n<1632))return '';return n>1631&&n<1642?String(n-1632):n===1577?'ه':c}).join('').toLowerCase().replace(/[^a-z0-9ء-ي]+/g,' ').trim()}\nvar C='AD376Andorra|AE971United Arab Emirates|AF93Afghanistan|AG1Antigua & Barbuda|AI1Anguilla|AL355Albania|AM374Armenia|AO244Angola|AR54Argentina|AS1American Samoa|AT43Austria|AU61*Australia|AW297Aruba|AX358Åland Islands|AZ994Azerbaijan|BA387Bosnia & Herzegovina|BB1Barbados|BD880Bangladesh|BE32Belgium|BF226Burkina Faso|BG359Bulgaria|BH973Bahrain|BI257Burundi|BJ229Benin|BL590St. Barthélemy|BM1Bermuda|BN673Brunei|BO591Bolivia|BQ599Caribbean Netherlands|BR55Brazil|BS1Bahamas|BT975Bhutan|BW267Botswana|BY375Belarus|BZ501Belize|CA1Canada|CC61Cocos Islands|CD243Congo - Kinshasa|CF236Central African Republic|CG242Congo - Brazzaville|CH41Switzerland|CI225Côte d’Ivoire|CK682Cook Islands|CL56Chile|CM237Cameroon|CN86China|CO57Colombia|CR506Costa Rica|CU53Cuba|CV238Cape Verde|CW599*Curaçao|CX61Christmas Island|CY357Cyprus|CZ420Czechia|DE49Germany|DJ253Djibouti|DK45Denmark|DM1Dominica|DO1Dominican Republic|DZ213Algeria|EC593Ecuador|EE372Estonia|EG20Egypt|EH212Western Sahara|ER291Eritrea|ES34Spain|ET251Ethiopia|FI358*Finland|FJ679Fiji|FK500Falkland Islands|FM691Micronesia|FO298Faroe Islands|FR33France|GA241Gabon|GB44*United Kingdom|GD1Grenada|GE995Georgia|GF594French Guiana|GG44Guernsey|GH233Ghana|GI350Gibraltar|GL299Greenland|GM220Gambia|GN224Guinea|GP590*Guadeloupe|GQ240Equatorial Guinea|GR30Greece|GT502Guatemala|GU1Guam|GW245Guinea-Bissau|GY592Guyana|HK852Hong Kong|HN504Honduras|HR385Croatia|HT509Haiti|HU36Hungary|ID62Indonesia|IE353Ireland|IL972Israel|IM44Isle of Man|IN91India|IO246British Indian Ocean Territory|IQ964Iraq|IR98Iran|IS354Iceland|IT39*Italy|JE44Jersey|JM1Jamaica|JO962Jordan|JP81Japan|KE254Kenya|KG996Kyrgyzstan|KH855Cambodia|KI686Kiribati|KM269Comoros|KN1St. Kitts & Nevis|KP850North Korea|KR82South Korea|KW965Kuwait|KY1Cayman Islands|KZ7Kazakhstan|LA856Laos|LB961Lebanon|LC1St. Lucia|LI423Liechtenstein|LK94Sri Lanka|LR231Liberia|LS266Lesotho|LT370Lithuania|LU352Luxembourg|LV371Latvia|LY218Libya|MA212*Morocco|MC377Monaco|MD373Moldova|ME382Montenegro|MF590St. Martin|MG261Madagascar|MH692Marshall Islands|MK389North Macedonia|ML223Mali|MM95Myanmar|MN976Mongolia|MO853Macao|MP1Northern Mariana Islands|MQ596Martinique|MR222Mauritania|MS1Montserrat|MT356Malta|MU230Mauritius|MV960Maldives|MW265Malawi|MX52Mexico|MY60Malaysia|MZ258Mozambique|NA264Namibia|NC687New Caledonia|NE227Niger|NF672Norfolk Island|NG234Nigeria|NI505Nicaragua|NL31Netherlands|NO47*Norway|NP977Nepal|NR674Nauru|NU683Niue|NZ64New Zealand|OM968Oman|PA507Panama|PE51Peru|PF689French Polynesia|PG675Papua New Guinea|PH63Philippines|PK92Pakistan|PL48Poland|PM508St. Pierre & Miquelon|PR1Puerto Rico|PS970Palestinian Territories|PT351Portugal|PW680Palau|PY595Paraguay|QA974Qatar|RE262*Réunion|RO40Romania|RS381Serbia|RU7*Russia|RW250Rwanda|SA966Saudi Arabia|SB677Solomon Islands|SC248Seychelles|SD249Sudan|SE46Sweden|SG65Singapore|SH290St. Helena|SI386Slovenia|SJ47Svalbard & Jan Mayen|SK421Slovakia|SL232Sierra Leone|SM378San Marino|SN221Senegal|SO252Somalia|SR597Suriname|SS211South Sudan|ST239São Tomé & Príncipe|SV503El Salvador|SX1Sint Maarten|SY963Syria|SZ268Eswatini|TC1Turks & Caicos Islands|TD235Chad|TG228Togo|TH66Thailand|TJ992Tajikistan|TK690Tokelau|TL670Timor-Leste|TM993Turkmenistan|TN216Tunisia|TO676Tonga|TR90Türkiye|TT1Trinidad & Tobago|TV688Tuvalu|TW886Taiwan|TZ255Tanzania|UA380Ukraine|UG256Uganda|US1*United States|UY598Uruguay|UZ998Uzbekistan|VA39Vatican City|VC1St. Vincent & Grenadines|VE58Venezuela|VG1British Virgin Islands|VI1U.S. Virgin Islands|VN84Vietnam|VU678Vanuatu|WF681Wallis & Futuna|WS685Samoa|XK383Kosovo|YE967Yemen|YT262Mayotte|ZA27South Africa|ZM260Zambia|ZW263Zimbabwe'.split('|').map(function(x){var m=/^([A-Z][A-Z])([0-9]+)([*]?)(.*)$/.exec(x),a='';try{a=AR?AR.of(m[1]):''}catch(e){}return {i:m[1],c:m[2],m:!!m[3],n:m[4],h:' '+nm(m[4]+' '+a+' '+(AL[m[1]]||''))}}).sort(function(a,b){return a.n.localeCompare(b.n)});\nfunction by(i){return C.find(function(x){return x.i===i})}\nfunction main(c){return C.find(function(x){return x.c===c&&x.m})||C.find(function(x){return x.c===c})}\nfunction flag(i){return String.fromCodePoint(127397+i.charCodeAt(0),127397+i.charCodeAt(1))}\nvar TOP=['AE','SA','KW','QA','BH','OM','EG','FR','GB','US'].map(by),cur=TOP[0];\nfunction el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}\nfunction ok(c,n){return c==='971'?/^(5[0-9]{8}|[234679][0-9]{7})$/.test(n):!!L[c]&&n.length>=L[c][0]&&n.length<=L[c][1]}\nfunction cut(c,n){if(['225','229','241','242'].indexOf(c)<0)n=n.replace(/^0+/,'');return c==='7'&&/^8[0-9]{10}$/.test(n)?n.slice(1):n}\nfunction tidy(){var s=Array.from(ph.value).map(function(c){var n=c.charCodeAt(0);return n>1631&&n<1642?String(n-1632):n>1775&&n<1786?String(n-1776):c}).join(''),d=s.replace(/[^0-9]/g,'');if(!d)return;\nif(s.indexOf('+')>-1||d.slice(0,2)==='00'){d=d.replace(/^00/,'');var c=[3,2,1].map(function(n){return d.slice(0,n)}).find(function(x){return main(x)});if(c){if(cur.c!==c)choose(main(c));d=d.slice(c.length)}}\nelse if(d.indexOf(cur.c)===0&&d.length>10&&!ok(cur.c,cut(cur.c,d))&&ok(cur.c,cut(cur.c,d.slice(cur.c.length))))d=d.slice(cur.c.length);\nph.value=cut(cur.c,d)}\nfunction choose(x){cur=x;hid.value=x.c;b1.textContent=flag(x.i);b2.textContent='+'+x.c;btn.setAttribute('aria-label','Country code, '+x.n+' +'+x.c);ph.placeholder=x.i==='AE'?'50 123 4567':''}\nvar hid=el('input');hid.type='hidden';\nvar btn=el('button','ccb'),b1=el('span','cf'),b2=el('span');btn.type='button';btn.appendChild(b1);btn.appendChild(b2);btn.appendChild(el('span','ca','▾'));\nvar dg=el('dialog'),top=el('div','top'),bar=el('div','bar'),h=el('h2','','Country code'),x=el('button','','Close'),q=el('input'),list=el('div','list');\ndg.id='cd';h.id='ch';h.tabIndex=-1;h.autofocus=true;x.type='button';dg.setAttribute('aria-labelledby','ch');q.type='search';q.placeholder='Country or code';q.setAttribute('aria-label','Search the countries');q.autocomplete='off';q.spellcheck=false;\nbar.appendChild(h);bar.appendChild(x);top.appendChild(bar);top.appendChild(q);dg.appendChild(top);dg.appendChild(list);\nfunction row(c){var r=el('button','cr');r.type='button';r.appendChild(el('span','cf',flag(c.i)));r.appendChild(el('span','cn',c.n));r.appendChild(el('span','cc','+'+c.c));if(c===cur)r.setAttribute('aria-current','true');r.onclick=function(){choose(c);dg.close();tidy();ph.focus()};list.appendChild(r)}\nfunction draw(){list.textContent='';var t=nm(q.value);if(!t){last=TOP.slice();TOP.forEach(row);list.appendChild(el('p','cnt','All countries'));C.forEach(row);return}\nvar w=t.split(' ');last=C.filter(function(c){return /^[0-9]+$/.test(t)?c.c.indexOf(t.replace(/^00/,''))===0:w.every(function(k){return c.h.indexOf(' '+k)>-1||(/[ء-ي]/.test(k)&&c.h.indexOf(k)>-1)})}).sort(function(a,b){return (TOP.indexOf(b)>-1)-(TOP.indexOf(a)>-1)||(b.m-a.m)});\nif(last.length)last.forEach(row);else list.appendChild(el('p','cnt','No country found. Try its name or its code.'))}\nbtn.onclick=function(){q.value='';draw();dg.showModal();list.scrollTop=0};x.onclick=function(){dg.close()};\nq.oninput=function(){draw();list.scrollTop=0};q.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();if(q.value.trim()&&last.length)list.querySelector('.cr').click()}};\nvar st=el('style');st.textContent='.ccb{flex:none;display:flex;align-items:center;gap:7px;border:1px solid #cdbfa8;border-radius:12px;padding:0 12px;background:var(--paper);min-height:50px}.ca{color:var(--mute);font-size:13px}.cf{font-size:20px;line-height:1}#cd{width:min(480px,100%)}#cd .list{padding-top:4px}#cd .cnt{margin:18px 4px 4px}.cr{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 4px;text-align:start}.cr .cn{flex:1;min-width:0}.cr .cc{color:var(--mute)}.cr[aria-current] .cn{font-weight:600}@media(max-width:760px){#cd{width:100%}}';\ndocument.head.appendChild(st);document.body.appendChild(dg);\nvar old=f.onsubmit;f.onsubmit=function(e){tidy();var v=ph.value,good=ok(cur.c,v);ph.value=good?'+'+cur.c+v:'';try{old.call(f,e)}finally{ph.value=v}\nif(v&&!good&&/WhatsApp number/.test(G('e1').textContent))G('e1').textContent='This number does not look right for '+cur.n+' (+'+cur.c+'). Please check it.'};\nph.maxLength=30;ph.addEventListener('change',tidy);\nchoose(cur);sel.parentNode.insertBefore(btn,sel);sel.parentNode.insertBefore(hid,sel);sel.remove();hid.id='cc'\n}catch(e){}})();\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "country-codes",
+      "name": "Country Codes",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        896,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ '<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\"><meta name=\"robots\" content=\"noindex\"><title>Request a piece (concept demo)</title><link href=\"https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap\" rel=\"stylesheet\"><style>' + $('Page Style').first().json.v + 'dialog .foot{order:1;border-top:0;border-bottom:1px solid var(--line);padding:9px 16px}dialog .list{order:2;padding-bottom:calc(20px + env(safe-area-inset-bottom))}' + '</style></head><body data-api=\"' + $('Form Page').first().json.webhookUrl + '-api\">' + $('Page Body').first().json.v + '<script>' + $('Page Script').first().json.v + '</' + 'script><script>' + $('Country Codes').first().json.v + '</' + 'script></body></html>' }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=utf-8"
+              }
+            ]
+          }
+        }
+      },
+      "id": "send-form-page",
+      "name": "Send Form Page",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1120,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "stamp-request-api",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "piece-list",
+      "name": "Piece List",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Products"
+        },
+        "options": {}
+      },
+      "id": "read-list",
+      "name": "Read List",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        224
+      ],
+      "executeOnce": true,
+      "retryOnFail": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const money = v => Number(v) > 0 ? 'AED ' + Math.round(Number(v)).toLocaleString('en-US') : 'On request';\nreturn [{ json: { items: $input.all().map(i => i.json).filter(p => p.id && p.name).map(p => [p.id, p.name, p.brand, p.category, p.model, p.size, p.leather, p.hardware, money(p.price_aed), p.status === 'Sold' ? 1 : 0, String(p.image || '')]) } }];\n"
+      },
+      "id": "pack-list",
+      "name": "Pack List",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Cache-Control",
+                "value": "max-age=120"
+              }
+            ]
+          }
+        }
+      },
+      "id": "send-list",
+      "name": "Send List",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        672,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "stamp-request-api",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "form-api",
+      "name": "Form API",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        448
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Products"
+        },
+        "options": {}
+      },
+      "id": "read-products",
+      "name": "Read Products",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        448
+      ],
+      "executeOnce": true,
+      "retryOnFail": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_ME",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $('Form API').first().json.body || {};\nconst c = (k, n) => String(b[k] || '').replace(/[<>]/g, '').trim().slice(0, n);\nlet kind = ['buy', 'source', 'visit', 'sell'].includes(b.kind) ? b.kind : 'buy';\nconst h = /^[a-f0-9]{32}$/.test(String(b.h || '')) ? b.h : '';\nconst phone = c('phone', 20).replace(/[^0-9+]/g, '');\nconst name = c('name', 80), piece = c('piece', 160);\nlet notes = c('notes', 400);\nlet email = c('email', 120).toLowerCase(); if (!/^[^@ ]+@[^@ ]+[.][a-z]{2,}$/.test(email)) email = '';\nconst st = $getWorkflowStaticData('global'), day = new Date().toISOString().slice(0, 10);\nif (st.day !== day) { st.day = day; st.n = 0; st.seen = {}; }\nif (!h || !name || !piece || phone.replace(/[^0-9]/g, '').length < 8) return [{ json: { ok: false, answer: { error: 'Please check the form.' } } }];\nif (st.seen[h]) return [{ json: { ok: false, answer: st.seen[h] } }];\nst.n += 1;\nif (st.n > 60) return [{ json: { ok: false, answer: { error: 'This demo has reached its daily limit.' } } }];\nconst norm = x => String(x || '').normalize('NFD').replace(/[^ -~]/g, '').toLowerCase().replace(/[ ]+/g, ' ').trim();\nconst same = $('Read Products').all().map(i => i.json).filter(x => norm(x.name) && norm(x.name) === norm(piece)).sort((a, z) => (a.status === 'Sold') - (z.status === 'Sold'));\nconst p = kind === 'sell' ? null : same.find(x => x.id === b.item) || same[0] || null;\nconst sold = !!p && p.status === 'Sold';\nif (sold && kind !== 'sell') { kind = 'source'; notes = [notes, 'The piece shown is sold, the client would like one like it'].filter(Boolean).join('. '); }\nif (!p && kind === 'buy') kind = 'source';\nconst when = kind === 'visit' ? c('when', 100) : '';\nconst money = v => Number(v) > 0 ? 'AED ' + Math.round(Number(v)).toLocaleString('en-US') : 'On request';\nconst ref = 'ST-' + String(Math.floor(1000 + Math.random() * 9000));\nconst item = p ? p.name : piece;\nconst answer = { ref, kind, piece: item, price: p ? money(p.price_aed) + (sold ? ' (sold)' : '') : '' };\nst.seen[h] = answer;\nconst words = { buy: 'reserve', source: sold ? 'find a piece like' : 'find', visit: 'see', sell: 'sell' };\nconst hello = 'Hello ' + name + ', I have your request ' + ref + ' from the form: you would like to ' + words[kind] + ' ' + item + (when ? ', ' + when : '') + '. No need to repeat your details. What would you like to know?';\nconst sig = [kind, p ? p.id : norm(piece).slice(0, 60)].join('|');\nconst det = [name, phone, email, when, ''].map(norm).join('|');\nconst data = JSON.stringify({ messages: [{ r: 'a', t: hello }], lead: { name, phone, email }, pending: null, bookings: [{ ref, status: 'Registered', kind, item, sig, det }], shown: p ? [p.id] : [], lang: 'en', created: new Date().toISOString() });\nreturn [{ json: { ok: true, answer, visitor: h, sid: h.slice(0, 12), title: (ref + ' ' + item).slice(0, 44), data, email: { event: 'new', ref, kind, item, product: p ? { name: p.name, price: money(p.price_aed), status: p.status, image: p.image, link: p.link, read_on: p.read_on } : null, name, phone, email, when, place: '', notes, channel: 'Request form' } } }];\n"
+      },
+      "id": "check-request",
+      "name": "Check Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        448
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($(\"Check Request\").first().json.answer) }}",
+        "options": {}
+      },
+      "id": "send-reference",
+      "name": "Send Reference",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        672,
+        448
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $(\"Check Request\").first().json.ok === true }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      },
+      "id": "new-request",
+      "name": "New Request?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        896,
+        448
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_DATA_TABLE_ID"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "visitor",
+              "condition": "eq",
+              "keyValue": "={{ $(\"Check Request\").first().json.visitor }}"
+            },
+            {
+              "keyName": "sid",
+              "condition": "eq",
+              "keyValue": "={{ $(\"Check Request\").first().json.sid }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "visitor": "={{ $(\"Check Request\").first().json.visitor }}",
+            "sid": "={{ $(\"Check Request\").first().json.sid }}",
+            "title": "={{ $(\"Check Request\").first().json.title }}",
+            "data": "={{ $(\"Check Request\").first().json.data }}"
+          },
+          "schema": []
+        }
+      },
+      "id": "save-for-chat",
+      "name": "Save For Chat",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        448
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: $('Check Request').first().json.email }];"
+      },
+      "id": "email-details",
+      "name": "Email Details",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1344,
+        448
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "once",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_EMAIL_WORKFLOW_ID"
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "email-owner",
+      "name": "Email Owner",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1568,
+        448
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const c = $('Check Request').first().json;\nreturn [{ json: { lead: Object.assign({}, c.email, { sid: c.sid }), log: null } }];"
+      },
+      "id": "sheet-details",
+      "name": "Sheet Details",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        704
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "once",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YOUR_SHEET_LOG_WORKFLOW_ID"
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      },
+      "id": "save-to-sheet",
+      "name": "Save To Sheet",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1344,
+        704
+      ],
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Form Page": {
+      "main": [
+        [
+          {
+            "node": "Page Style",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Page Style": {
+      "main": [
+        [
+          {
+            "node": "Page Body",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Page Body": {
+      "main": [
+        [
+          {
+            "node": "Page Script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Page Script": {
+      "main": [
+        [
+          {
+            "node": "Country Codes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Country Codes": {
+      "main": [
+        [
+          {
+            "node": "Send Form Page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Piece List": {
+      "main": [
+        [
+          {
+            "node": "Read List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read List": {
+      "main": [
+        [
+          {
+            "node": "Pack List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pack List": {
+      "main": [
+        [
+          {
+            "node": "Send List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form API": {
+      "main": [
+        [
+          {
+            "node": "Read Products",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Products": {
+      "main": [
+        [
+          {
+            "node": "Check Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Request": {
+      "main": [
+        [
+          {
+            "node": "Send Reference",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Reference": {
+      "main": [
+        [
+          {
+            "node": "New Request?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New Request?": {
+      "main": [
+        [
+          {
+            "node": "Save For Chat",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Sheet Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save For Chat": {
+      "main": [
+        [
+          {
+            "node": "Email Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Details": {
+      "main": [
+        [
+          {
+            "node": "Email Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sheet Details": {
+      "main": [
+        [
+          {
+            "node": "Save To Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

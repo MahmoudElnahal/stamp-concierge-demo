@@ -1,0 +1,32 @@
+const b = $('Form API').first().json.body || {};
+const c = (k, n) => String(b[k] || '').replace(/[<>]/g, '').trim().slice(0, n);
+let kind = ['buy', 'source', 'visit', 'sell'].includes(b.kind) ? b.kind : 'buy';
+const h = /^[a-f0-9]{32}$/.test(String(b.h || '')) ? b.h : '';
+const phone = c('phone', 20).replace(/[^0-9+]/g, '');
+const name = c('name', 80), piece = c('piece', 160);
+let notes = c('notes', 400);
+let email = c('email', 120).toLowerCase(); if (!/^[^@ ]+@[^@ ]+[.][a-z]{2,}$/.test(email)) email = '';
+const st = $getWorkflowStaticData('global'), day = new Date().toISOString().slice(0, 10);
+if (st.day !== day) { st.day = day; st.n = 0; st.seen = {}; }
+if (!h || !name || !piece || phone.replace(/[^0-9]/g, '').length < 8) return [{ json: { ok: false, answer: { error: 'Please check the form.' } } }];
+if (st.seen[h]) return [{ json: { ok: false, answer: st.seen[h] } }];
+st.n += 1;
+if (st.n > 60) return [{ json: { ok: false, answer: { error: 'This demo has reached its daily limit.' } } }];
+const norm = x => String(x || '').normalize('NFD').replace(/[^ -~]/g, '').toLowerCase().replace(/[ ]+/g, ' ').trim();
+const same = $('Read Products').all().map(i => i.json).filter(x => norm(x.name) && norm(x.name) === norm(piece)).sort((a, z) => (a.status === 'Sold') - (z.status === 'Sold'));
+const p = kind === 'sell' ? null : same.find(x => x.id === b.item) || same[0] || null;
+const sold = !!p && p.status === 'Sold';
+if (sold && kind !== 'sell') { kind = 'source'; notes = [notes, 'The piece shown is sold, the client would like one like it'].filter(Boolean).join('. '); }
+if (!p && kind === 'buy') kind = 'source';
+const when = kind === 'visit' ? c('when', 100) : '';
+const money = v => Number(v) > 0 ? 'AED ' + Math.round(Number(v)).toLocaleString('en-US') : 'On request';
+const ref = 'ST-' + String(Math.floor(1000 + Math.random() * 9000));
+const item = p ? p.name : piece;
+const answer = { ref, kind, piece: item, price: p ? money(p.price_aed) + (sold ? ' (sold)' : '') : '' };
+st.seen[h] = answer;
+const words = { buy: 'reserve', source: sold ? 'find a piece like' : 'find', visit: 'see', sell: 'sell' };
+const hello = 'Hello ' + name + ', I have your request ' + ref + ' from the form: you would like to ' + words[kind] + ' ' + item + (when ? ', ' + when : '') + '. No need to repeat your details. What would you like to know?';
+const sig = [kind, p ? p.id : norm(piece).slice(0, 60)].join('|');
+const det = [name, phone, email, when, ''].map(norm).join('|');
+const data = JSON.stringify({ messages: [{ r: 'a', t: hello }], lead: { name, phone, email }, pending: null, bookings: [{ ref, status: 'Registered', kind, item, sig, det }], shown: p ? [p.id] : [], lang: 'en', created: new Date().toISOString() });
+return [{ json: { ok: true, answer, visitor: h, sid: h.slice(0, 12), title: (ref + ' ' + item).slice(0, 44), data, email: { event: 'new', ref, kind, item, product: p ? { name: p.name, price: money(p.price_aed), status: p.status, image: p.image, link: p.link, read_on: p.read_on } : null, name, phone, email, when, place: '', notes, channel: 'Request form' } } }];

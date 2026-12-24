@@ -1,0 +1,30 @@
+<div class="demo">Concept demo for STAMP, built by Mahmoud Elnahhal. This is not STAMP's official service.</div>
+<div class="w"><div class="pic"></div>
+<main>
+<section id="s1"><h1>Tell us what you are looking for</h1><p class="sub">A minute is enough. You review everything before it is sent.</p>
+<form id="f" novalidate>
+<fieldset aria-label="What would you like to do">
+<label class="k"><input type="radio" name="kind" value="buy" checked><span>Reserve a piece</span></label>
+<label class="k"><input type="radio" name="kind" value="source"><span>Find a piece for me</span></label>
+<label class="k"><input type="radio" name="kind" value="visit"><span>Book an appointment</span></label>
+<label class="k"><input type="radio" name="kind" value="sell"><span>Sell my bag</span></label></fieldset>
+<div class="f" id="pf"><b>Which piece</b>
+<div class="two" id="open"><button type="button" id="browse">Choose from photos</button><button type="button" id="find">Search for a piece</button></div>
+<div class="sel" id="chosen" hidden><img id="ci" alt=""><div><span id="cn"></span><small id="cp"></small></div><button type="button" id="change">Change</button></div>
+<div class="note" id="note" role="status" hidden></div></div>
+<label class="f" id="bf" hidden><b>Your bag: model, size, colour, condition</b><input type="text" id="bag" maxlength="160" autocomplete="off"></label>
+<label class="f" id="wb" hidden><b>Day and time you prefer</b><input type="text" id="when" maxlength="100" placeholder="Saturday afternoon"></label>
+<label class="f"><b>Your name</b><input type="text" id="name" maxlength="80" autocomplete="name"></label>
+<div class="f"><b>WhatsApp number</b><span class="ph"><select id="cc" aria-label="Country code"><option value="971">+971</option><option value="33">+33</option><option value="966">+966</option><option value="965">+965</option><option value="974">+974</option><option value="973">+973</option><option value="968">+968</option><option value="20">+20</option><option value="44">+44</option><option value="1">+1</option></select><input type="tel" id="phone" aria-label="WhatsApp number" inputmode="tel" maxlength="20" autocomplete="tel-national" placeholder="50 123 4567"></span></div>
+<label class="f"><b>Email <i>(optional)</i></b><input type="email" id="email" maxlength="120" autocomplete="email"></label>
+<label class="f"><b>Anything we should know <i>(optional)</i></b><textarea id="notes" rows="2" maxlength="400"></textarea></label>
+<div class="err" id="e1" role="alert"></div><button class="go" type="submit">Review my request</button></form>
+<p class="fine">Demo: your details go to the demo owner by email and a private sheet, not to STAMP. No payment is taken here.</p></section>
+<section id="s2" hidden><h1>Is everything right?</h1><div class="sum"><dl id="d2"></dl></div><div class="err" id="e2" role="alert"></div><div class="r"><button class="go" id="ok" type="button">Confirm and send</button><button class="alt" id="back" type="button">Go back</button></div></section>
+<section id="s3" hidden><h1 id="t3"></h1><p class="sub">A person confirms availability, price and time with you before anything is paid.</p><div class="sum"><dl id="d3"></dl></div><div class="r"><a class="go" id="chat" target="_top">Ask Élise a question</a><button class="alt" id="more" type="button">New request</button></div><p class="fine">Demo: this request went to the demo owner, not to STAMP.</p></section>
+</main></div>
+<dialog id="dg" aria-labelledby="dt"><div class="top"><div class="bar"><h2 id="dt" tabindex="-1" autofocus>Choose a piece</h2><button type="button" id="x">Close</button></div>
+<input type="search" id="q" aria-label="Search the pieces" placeholder="Birkin 25 black, mini Kelly, Rolex" maxlength="120" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+<div class="chips" id="chips"></div></div>
+<div class="list" id="list"><p class="cnt" id="cnt" role="status"></p><div class="grid" id="grid"></div><button type="button" class="alt more" id="mr" hidden>Show more</button></div>
+<div class="foot"><span id="fh">Not in the list? Type its name above and we will look for it.</span><button type="button" id="free" hidden></button></div></dialog>
